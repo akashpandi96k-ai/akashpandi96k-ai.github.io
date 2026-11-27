@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05060f" />
+    <title>Akash Pandit · Web Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root {
+        --x-bg: #05060f;
+        --x-bg2: #0a0d22;
+        --x-violet: #8b5cf6;
+        --x-cyan: #22d3ee;
+        --x-blue: #3b82f6;
+        --x-ink: #eef1ff;
+        --x-dim: #a3aacb;
+        --x-glass: rgba(20, 24, 58, 0.55);
+        --x-edge: rgba(139, 92, 246, 0.28);
+        --x-font: "Space Grotesk", "Inter", var(--sans);
+        --x-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        --x-grad: linear-gradient(120deg, var(--x-violet), var(--x-cyan));
+      }
+      body {
+        background: radial-gradient(1200px 700px at 80% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
+          radial-gradient(900px 600px at -10% 40%, rgba(34, 211, 238, 0.09), transparent 60%), var(--x-bg);
+        color: var(--x-ink);
+        font-family: var(--x-font);
+      }
+      .x-svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+      .x-ico { width: 20px; height: 20px; fill: currentColor; flex: none; }
+
+      /* loader */
+      .x-loader {
+        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+        background: var(--x-bg); animation: x-loader-out 0.35s ease 0.85s forwards;
+      }
+      .x-loader span {
+        font: 600 clamp(36px, 12vw, 72px) / 1 var(--x-font); letter-spacing: 0.3em; padding-left: 0.3em;
+        color: #cfe9ff; text-shadow: 0 0 12px var(--x-cyan), 0 0 36px var(--x-blue), 0 0 60px var(--x-violet);
+        animation: x-arise 0.85s var(--ease-out) both;
+      }
+      @keyframes x-arise { from { opacity: 0; transform: translateY(24px) scale(0.92); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+      @keyframes x-loader-out { to { opacity: 0; visibility: hidden; } }
+
+      /* nav */
+      .x-nav {
+        position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 50;
+        width: min(1120px, calc(100% - 20px)); display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 8px 8px 8px 18px; border-radius: var(--r-pill);
+        background: rgba(10, 12, 32, 0.6); border: 1px solid var(--x-edge);
+        backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      }
+      .x-logo { display: inline-flex; align-items: center; min-height: var(--tap); font: 600 20px/1 var(--x-font); text-decoration: none; letter-spacing: -0.02em; }
+      .x-logo b { color: var(--x-cyan); text-shadow: 0 0 12px rgba(34, 211, 238, 0.6); }
+      .x-links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+      .x-links a {
+        display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 12px; border-radius: var(--r-pill);
+        text-decoration: none; color: var(--x-dim); font: 500 14px/1 var(--x-font); transition: color 0.2s, background 0.2s;
+      }
+      .x-links a:hover { color: var(--x-ink); }
+      .x-links a.is-active { color: var(--x-ink); background: #2a1f5c; box-shadow: inset 0 0 0 1px var(--x-edge); }
+      .x-burger {
+        display: none; width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--x-edge);
+        background: transparent; color: var(--x-ink); cursor: pointer; place-items: center; padding: 0;
+      }
+      .x-burger i, .x-burger i::before, .x-burger i::after {
+        display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: transform 0.25s, background 0.25s;
+      }
+      .x-burger i::before, .x-burger i::after { content: ""; position: absolute; left: 0; }
+      .x-burger i::before { top: -6px; } .x-burger i::after { top: 6px; }
+      .x-nav.is-open .x-burger i { background: transparent; }
+      .x-nav.is-open .x-burger i::before { transform: translateY(6px) rotate(45deg); }
+      .x-nav.is-open .x-burger i::after { transform: translateY(-6px) rotate(-45deg); }
+      @media (max-width: 899px) {
+        .x-burger { display: grid; }
+        .x-links {
+          position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; padding: 8px;
+          border-radius: var(--r-l); background: rgba(10, 12, 32, 0.94); border: 1px solid var(--x-edge);
+          backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+          opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 0.25s, transform 0.25s;
+        }
+        .x-nav.is-open .x-links { opacity: 1; transform: none; pointer-events: auto; }
+        .x-links a { width: 100%; min-height: 48px; font-size: 16px; padding: 0 16px; }
+      }
+
+      /* layout */
+      .x-sec { scroll-margin-top: 80px; padding-block: 48px 8px; }
+      .x-eyebrow { font: 500 13px/1 var(--x-mono); color: var(--x-cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+      .x-h2 { font: 600 clamp(28px, 7vw, 44px)/1.1 var(--x-font); letter-spacing: -0.02em; margin-bottom: 24px; }
+      .x-h2 em { font-style: normal; color: var(--x-cyan); text-shadow: 0 0 18px rgba(34, 211, 238, 0.45); }
+      .x-glass {
+        background: var(--x-glass); border: 1px solid var(--x-edge); border-radius: var(--r-l);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      }
+      .x-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--tap); padding: 0 22px;
+        border-radius: var(--r-pill); font: 600 15px/1 var(--x-font); text-decoration: none; cursor: pointer;
+        border: 1px solid var(--x-edge); color: var(--x-ink); background: #1c1745;
+        transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      }
+      .x-btn:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(34, 211, 238, 0.35); }
+      .x-btn--primary { background: var(--x-cyan); border-color: transparent; color: #05060f; box-shadow: 0 0 22px rgba(139, 92, 246, 0.45); }
+      :focus-visible { outline: 2px solid var(--x-cyan); }
+
+      /* reveal */
+      .js .x-rv { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+      .js .x-rv.is-in { opacity: 1; transform: none; }
+
+      /* hero */
+      .x-hero {
+        position: relative; overflow: hidden; border-radius: var(--r-xl); margin-top: 64px; min-height: min(760px, 92svh);
+        display: grid; align-items: center; border: 1px solid var(--x-edge); isolation: isolate; padding: 0;
+      }
+      .x-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
+      .x-hero::before {
+        content: ""; position: absolute; inset: 0; z-index: -2;
+        background: linear-gradient(180deg, rgba(5, 6, 15, 0.72), rgba(5, 6, 15, 0.86) 60%, var(--x-bg)),
+          radial-gradient(600px 400px at 70% 30%, rgba(139, 92, 246, 0.25), transparent 70%);
+      }
+      .x-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+      .x-hero__in { display: grid; gap: 28px; padding: 40px 22px; align-items: center; }
+      @media (min-width: 900px) { .x-hero__in { grid-template-columns: 1.3fr 1fr; padding: 56px; } .x-avatar { order: 2; } }
+      .x-hi { font: 500 15px/1 var(--x-mono); color: var(--x-cyan); margin-bottom: 12px; }
+      .x-hero h1 { font: 700 clamp(44px, 13vw, 84px)/0.98 var(--x-font); letter-spacing: -0.035em; }
+      .x-hero h1 span { color: #fff; text-shadow: 0 0 22px rgba(34, 211, 238, 0.55), 0 0 48px rgba(139, 92, 246, 0.45); }
+      .x-type { font: 500 clamp(20px, 5.5vw, 28px)/1.3 var(--x-font); margin-top: 14px; min-height: 1.3em; }
+      .x-type b { color: var(--x-cyan); font-weight: 600; text-shadow: 0 0 18px rgba(34, 211, 238, 0.6); }
+      .x-caret { display: inline-block; width: 2px; height: 1em; background: var(--x-cyan); margin-left: 3px; vertical-align: -0.12em; animation: x-blink 1s steps(1) infinite; }
+      @keyframes x-blink { 50% { opacity: 0; } }
+      .x-lead { color: var(--x-dim); font: 400 17px/1.55 var(--x-font); margin-top: 14px; max-width: 34em; }
+      .x-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+      .x-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; list-style: none; padding: 0; }
+      .x-social a {
+        display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%; color: var(--x-ink);
+        border: 1px solid var(--x-edge); background: rgba(10, 12, 32, 0.5); transition: transform 0.2s, color 0.2s, box-shadow 0.2s;
+      }
+      .x-social a:hover { color: var(--x-cyan); transform: translateY(-3px); box-shadow: 0 0 18px rgba(34, 211, 238, 0.45); }
+      .x-avatar { position: relative; width: min(260px, 64vw); aspect-ratio: 1; margin: 8px auto 0; }
+      .x-avatar img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); border-radius: 50%; object-fit: cover; box-shadow: 0 0 40px rgba(59, 130, 246, 0.55); }
+      .x-ring { position: absolute; inset: 0; border-radius: 50%; padding: 3px; background: conic-gradient(var(--x-violet), var(--x-cyan), var(--x-blue), var(--x-violet));
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+        filter: drop-shadow(0 0 10px var(--x-cyan)) drop-shadow(0 0 22px var(--x-violet)); animation: x-spin 6s linear infinite; }
+      .x-ring--2 { inset: -12px; opacity: 0.45; animation-duration: 11s; animation-direction: reverse; }
+      .x-avatar { animation: x-float 5s ease-in-out infinite; }
+      @keyframes x-spin { to { transform: rotate(360deg); } }
+      @keyframes x-float { 50% { transform: translateY(-10px); } }
+
+      /* stats */
+      .x-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+      @media (min-width: 761px) { .x-stats { grid-template-columns: repeat(4, 1fr); } }
+      .x-stat { padding: 20px; text-align: center; }
+      .x-stat strong { display: block; font: 700 clamp(30px, 8vw, 40px)/1 var(--x-font); color: var(--x-cyan); text-shadow: 0 0 16px rgba(34, 211, 238, 0.5); }
+      .x-stat span { display: block; margin-top: 8px; color: var(--x-dim); font: 500 14px/1.3 var(--x-font); }
+
+      /* about */
+      .x-about { display: grid; gap: 16px; }
+      @media (min-width: 900px) { .x-about { grid-template-columns: 1fr 1fr; } }
+      .x-about__text { padding: 24px; display: grid; gap: 14px; font: 400 16px/1.6 var(--x-font); color: var(--x-dim); }
+      .x-about__text strong { color: var(--x-ink); font-weight: 600; }
+      .x-about__who { display: flex; align-items: center; gap: 14px; }
+      .x-about__who img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--x-cyan), 0 0 18px rgba(34, 211, 238, 0.5); }
+      .x-about__who p { color: var(--x-ink); font: 600 18px/1.25 var(--x-font); }
+      .x-about__who small { display: block; color: var(--x-dim); font: 400 14px/1.3 var(--x-font); }
+      .x-code { overflow: hidden; padding: 0; background: rgba(6, 8, 22, 0.85); }
+      .x-code__bar { display: flex; gap: 6px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--x-edge); font: 400 12px/1 var(--x-mono); color: var(--x-dim); }
+      .x-code__bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .x-code__bar i:nth-child(2) { background: #febc2e; } .x-code__bar i:nth-child(3) { background: #28c840; margin-right: 8px; }
+      .x-code pre { margin: 0; padding: 18px; overflow-x: auto; font: 400 13.5px/1.7 var(--x-mono); color: #d7dcff; }
+      .x-k { color: #c792ea; } .x-p { color: #82aaff; } .x-s { color: #a5e8a0; } .x-c { color: #8f98c2; }
+
+      /* skills */
+      .x-skills { display: grid; gap: 14px; }
+      @media (min-width: 900px) { .x-skills { grid-template-columns: repeat(3, 1fr); } }
+      .x-skillset { padding: 22px; }
+      .x-skillset h3 { font: 600 18px/1.2 var(--x-font); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+      .x-skillset h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--x-cyan); box-shadow: 0 0 10px var(--x-cyan); }
+      .x-skillset--learn h3::before { background: var(--x-violet); box-shadow: 0 0 10px var(--x-violet); }
+      .x-skillset--also h3::before { background: var(--x-blue); box-shadow: 0 0 10px var(--x-blue); }
+      .x-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+      .x-chips li {
+        display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: var(--r-pill);
+        border: 1px solid var(--x-edge); background: #1c1745; font: 500 14px/1.2 var(--x-font); transition: box-shadow 0.2s, transform 0.2s;
+      }
+      .x-chips li:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(139, 92, 246, 0.45); }
+      .x-chips li i { font: 600 12px/1 var(--x-mono); font-style: normal; color: var(--x-cyan); }
+
+      /* projects */
+      .x-projects { display: grid; gap: 16px; }
+      @media (min-width: 761px) { .x-projects { grid-template-columns: repeat(2, 1fr); } }
+      .x-proj { position: relative; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s var(--ease-out), box-shadow 0.25s; transform-style: preserve-3d; }
+      .x-proj::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity 0.25s;
+        background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.18), transparent 60%); }
+      .x-proj:hover { box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.5), 0 0 40px rgba(139, 92, 246, 0.35); }
+      .x-proj:hover::after { opacity: 1; }
+      .x-proj img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--x-edge); }
+      .x-proj__body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+      .x-proj h3 { font: 600 21px/1.2 var(--x-font); }
+      .x-proj p { color: var(--x-dim); font: 400 15px/1.55 var(--x-font); }
+      .x-tags { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+      .x-tags li { font: 500 12px/1 var(--x-mono); padding: 6px 10px; border-radius: var(--r-pill); color: var(--x-cyan); background: #0c2a35; border: 1px solid rgba(34, 211, 238, 0.25); }
+      .x-proj .x-btn { margin-top: auto; align-self: flex-start; }
+      .x-soon { display: grid; place-items: center; text-align: center; min-height: 240px; padding: 28px; border-style: dashed; border-width: 2px; border-color: rgba(34, 211, 238, 0.45); animation: x-pulse 3s ease-in-out infinite; }
+      .x-soon h3 { color: var(--x-cyan); text-shadow: 0 0 14px rgba(34, 211, 238, 0.5); }
+      .x-soon .x-big { font-size: 40px; line-height: 1; margin-bottom: 10px; color: var(--x-cyan); text-shadow: 0 0 18px var(--x-cyan); }
+      @keyframes x-pulse { 50% { box-shadow: 0 0 34px rgba(34, 211, 238, 0.3), inset 0 0 24px rgba(139, 92, 246, 0.15); } }
+
+      /* journey */
+      .x-tl { position: relative; list-style: none; margin: 0; padding: 0 0 0 30px; display: grid; gap: 16px; }
+      .x-tl::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: rgba(139, 92, 246, 0.2); border-radius: 2px; }
+      .x-tl::after { content: ""; position: absolute; left: 9px; top: 6px; width: 2px; height: var(--fill, 0px); max-height: calc(100% - 12px); background: var(--x-grad); box-shadow: 0 0 12px var(--x-cyan); border-radius: 2px; transition: height 0.2s linear; }
+      .x-tl li { position: relative; padding: 18px 20px; }
+      .x-tl li::before { content: ""; position: absolute; left: -27px; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: var(--x-bg); border: 2px solid var(--x-cyan); box-shadow: 0 0 12px var(--x-cyan); }
+      .x-tl li.is-goal::before { border-color: var(--x-violet); box-shadow: 0 0 12px var(--x-violet); }
+      .x-tl time { display: block; font: 600 13px/1 var(--x-mono); color: var(--x-cyan); margin-bottom: 8px; letter-spacing: 0.05em; }
+      .x-tl li.is-goal time { color: #c4a8ff; }
+      .x-tl p { font: 400 16px/1.5 var(--x-font); color: var(--x-ink); }
+
+      /* profiles */
+      .x-profiles { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 600px) { .x-profiles { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 900px) { .x-profiles { grid-template-columns: repeat(4, 1fr); } }
+      .x-prof { padding: 22px; display: flex; flex-direction: column; gap: 10px; transition: transform 0.25s, box-shadow 0.25s; }
+      .x-prof:hover { transform: translateY(-4px); box-shadow: 0 0 30px rgba(139, 92, 246, 0.35); }
+      .x-prof .x-ico { width: 34px; height: 34px; color: var(--x-cyan); filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.6)); }
+      .x-prof h3 { font: 600 19px/1.2 var(--x-font); }
+      .x-prof p { color: var(--x-dim); font: 400 14px/1.4 var(--x-mono); word-break: break-word; }
+      .x-prof .x-btn { margin-top: auto; align-self: flex-start; }
+
+      /* contact */
+      .x-contact { display: grid; gap: 16px; }
+      @media (min-width: 900px) { .x-contact { grid-template-columns: 1fr 1.3fr; } }
+      .x-contact__info { padding: 24px; display: grid; gap: 18px; align-content: start; }
+      .x-contact__info p { color: var(--x-dim); font: 400 16px/1.55 var(--x-font); }
+      .x-line { display: flex; gap: 12px; align-items: center; min-height: var(--tap); color: var(--x-ink); font: 500 16px/1.3 var(--x-font); text-decoration: none; word-break: break-all; }
+      .x-line .x-ico { color: var(--x-cyan); }
+      a.x-line:hover { color: var(--x-cyan); }
+      .x-form { padding: 24px; display: grid; gap: 14px; }
+      .x-field { display: grid; gap: 6px; }
+      .x-field label { font: 500 14px/1 var(--x-font); color: var(--x-dim); }
+      .x-field input, .x-field textarea {
+        width: 100%; font: 400 16px/1.4 var(--x-font); color: var(--x-ink); background: rgba(5, 6, 15, 0.6);
+        border: 1px solid var(--x-edge); border-radius: var(--r-s); padding: 12px 14px; min-height: var(--tap); transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .x-field textarea { min-height: 130px; resize: vertical; }
+      .x-field input:focus, .x-field textarea:focus { outline: none; border-color: var(--x-cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
+      .x-field.is-bad input, .x-field.is-bad textarea { border-color: #f87171; }
+      .x-err { font: 400 13px/1.3 var(--x-font); color: #fca5a5; min-height: 0; }
+      .x-err:empty { display: none; }
+      .x-ok { font: 400 14px/1.4 var(--x-font); color: var(--x-cyan); }
+      .x-ok:empty { display: none; }
+
+      /* footer */
+      .x-foot { margin-top: 56px; padding: 28px 20px; display: grid; gap: 16px; justify-items: center; text-align: center; border-top: 1px solid var(--x-edge); }
+      .x-foot p { color: var(--x-dim); font: 400 14px/1.5 var(--x-font); }
+      .x-foot .x-social { margin: 0; justify-content: center; }
+      .x-top {
+        position: fixed; right: 16px; bottom: 16px; z-index: 40; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--x-grad); color: #05060f; text-decoration: none; box-shadow: 0 0 22px rgba(34, 211, 238, 0.5);
+        opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 0.3s, transform 0.3s;
+      }
+      .x-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+      .x-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        .x-loader { display: none; }
+        .js .x-rv { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="x-loader" aria-hidden="true"><span>ARISE</span></div>
+
+    <svg class="x-svg-sprite" aria-hidden="true">
+      <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
+      <symbol id="i-lc" viewBox="0 0 24 24"><path d="M13.5 1.2a1.3 1.3 0 0 1 1.9 1.8L9.6 9a3 3 0 0 0 0 4.2l4.6 4.7a3 3 0 0 0 4.2 0l2.3-2.3a1.3 1.3 0 0 1 1.9 1.8l-2.3 2.4a5.6 5.6 0 0 1-8 0l-4.6-4.7a5.6 5.6 0 0 1 0-8l5.8-5.9Zm-1 10.1h9.2a1.3 1.3 0 0 1 0 2.6h-9.2a1.3 1.3 0 0 1 0-2.6Z"/></symbol>
+      <symbol id="i-hr" viewBox="0 0 24 24"><path d="M12 0c1.3 0 9.5 4.7 10.2 5.9.6 1.1.6 10.8 0 12-.7 1.1-8.9 6.1-10.2 6.1S2.4 19.2 1.8 18c-.7-1.1-.7-10.9 0-12C2.4 4.8 10.6 0 12 0Zm2.6 6.2v4.6H9.4V6.2H7.3v11.6h2.1V13h5.2v4.8h2.1V6.2h-2.1Z"/></symbol>
+      <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.5l9 5.6 9-5.6V6H3Zm18 2.9-8.5 5.3a1 1 0 0 1-1 0L3 8.9V18h18V8.9Z"/></symbol>
+      <symbol id="i-fcc" viewBox="0 0 24 24"><path d="M5.6 4.3c.4 0 .8.4.8.7 0 .7-.8 1.1-1.6 2.2C3.6 8.9 2.7 10.3 2.7 12c0 2 .7 3.6 2.2 5.4.6.7 1.4 1.3 1.4 1.8 0 .3-.4.6-.7.6-.6 0-1.2-.6-1.9-1.4C1.9 16.4 1 14.5 1 12.1c0-2.6 1.1-4.6 2.8-6.4.7-.7 1.2-1.4 1.8-1.4Zm12.8 0c.6 0 1.1.7 1.8 1.4C21.9 7.5 23 9.5 23 12.1c0 2.4-.9 4.3-2.7 6.3-.7.8-1.3 1.4-1.9 1.4-.3 0-.7-.3-.7-.6 0-.5.8-1.1 1.4-1.8 1.5-1.8 2.2-3.4 2.2-5.4 0-1.7-.9-3.1-2.1-4.8-.8-1.1-1.6-1.5-1.6-2.2 0-.3.4-.7.8-.7ZM11.3 3c2.3 1 4.6 3.4 4.6 7 0 1.6-.6 2.6-1.1 3.3.4-.1 1-.6 1.3-1.2 0 0 .5 1.1.5 2.3 0 2.2-1.6 3.6-3.8 4.1.9-.6 1.5-1.4 1.5-2.4 0-1.4-1.5-2.4-2.4-3.6-.4 1.2-.4 1.9.2 3-1.7-.6-3-2-3-3.8 0-2.6 3.1-4.1 2.2-8.7Z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7Zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5Z"/></symbol>
+    </svg>
+
+    <nav class="x-nav" aria-label="Main">
+      <a class="x-logo" href="#home">&lt;<b>Akash</b>/&gt;</a>
+      <button class="x-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="x-menu"><i></i></button>
+      <ul class="x-links" id="x-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#profiles">Profiles</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="page" id="top">
+      <main class="main">
+        <section class="x-hero x-sec" id="home" aria-label="Intro">
+          <img class="x-hero__bg" src="hero.jpg" alt="" />
+          <canvas id="x-particles" aria-hidden="true"></canvas>
+          <div class="x-hero__in">
+            <div class="x-avatar">
+              <span class="x-ring x-ring--2"></span><span class="x-ring"></span>
+              <img src="avatar.jpg" alt="Anime-style avatar of Akash Pandit" />
+            </div>
+            <div>
+              <p class="x-hi">// hello world, I'm</p>
+              <h1><span>Akash Pandit</span></h1>
+              <p class="x-type" aria-label="I'm a Web Developer, BCA Student, Frontend Learner and Future MCA">I'm a <b id="x-typed">Web Developer</b><span class="x-caret" aria-hidden="true"></span></p>
+              <p class="x-lead">BCA student from Maharashtra learning to build fast, beautiful websites — one line of code at a time.</p>
+              <div class="x-cta">
+                <a class="x-btn x-btn--primary" href="#projects">View Projects</a>
+                <a class="x-btn" href="#contact">Contact Me</a>
+              </div>
+              <ul class="x-social">
+                <li><a href="https://github.com/akashpandi96k-ai" target="_blank" rel="noopener" aria-label="GitHub"><svg class="x-ico"><use href="#i-gh" /></svg></a></li>
+                <li><a href="https://leetcode.com/u/akash96k/" target="_blank" rel="noopener" aria-label="LeetCode"><svg class="x-ico"><use href="#i-lc" /></svg></a></li>
+                <li><a href="https://www.hackerrank.com/profile/akashpandi96k" target="_blank" rel="noopener" aria-label="HackerRank"><svg class="x-ico"><use href="#i-hr" /></svg></a></li>
+                <li><a href="https://www.youtube.com/@DevAkash96k" target="_blank" rel="noopener" aria-label="YouTube"><svg class="x-ico"><use href="#i-yt" /></svg></a></li>
+                <li><a href="mailto:akashpandi96k@gmail.com" target="_blank" rel="noopener" aria-label="Email"><svg class="x-ico"><use href="#i-mail" /></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-stats" aria-label="Quick stats">
+          <div class="x-stat x-glass x-rv"><strong data-count="3" data-suf="+">3+</strong><span>Projects</span></div>
+          <div class="x-stat x-glass x-rv"><strong data-count="2">2</strong><span>GitHub Repos</span></div>
+          <div class="x-stat x-glass x-rv"><strong data-count="1" data-suf="st">1st</strong><span>Year BCA</span></div>
+          <div class="x-stat x-glass x-rv"><strong data-count="100" data-suf="%">100%</strong><span>Curiosity</span></div>
+        </section>
+
+        <section class="x-sec" id="about">
+          <p class="x-eyebrow x-rv">01 · About</p>
+          <h2 class="x-h2 x-rv">Learning by <em>building</em>, every day.</h2>
+          <div class="x-about">
+            <div class="x-about__text x-glass x-rv">
+              <div class="x-about__who">
+                <img src="avatar.jpg" alt="" aria-hidden="true" />
+                <p>Akash Shivaji Pandit<small>Maharashtra, India</small></p>
+              </div>
+              <p>First-year <strong>BCA student</strong> at <strong>Sant Muktainagar Arts &amp; Commerce College</strong>, Maharashtra (2026–present).</p>
+              <p>Passionate about web development: currently mastering <strong>HTML, CSS and JavaScript</strong>, and learning the <strong>MERN stack</strong> through a Full Stack Web Development with Gen AI course.</p>
+              <p>Practises coding even on his phone — never stops building.</p>
+              <p>Goal: land a <strong>web development internship</strong>, then pursue <strong>MCA</strong>.</p>
+            </div>
+            <div class="x-code x-glass x-rv" aria-label="About Akash as a JavaScript object">
+              <div class="x-code__bar"><i></i><i></i><i></i>akash.js</div>
+<pre><code><span class="x-c">// who am I?</span>
+<span class="x-k">const</span> akash = {
+  <span class="x-p">role</span>: <span class="x-s">"Web Developer"</span>,
+  <span class="x-p">college</span>: <span class="x-s">"BCA @ Sant Muktainagar"</span>,
+  <span class="x-p">learning</span>: [<span class="x-s">"HTML"</span>, <span class="x-s">"CSS"</span>,
+             <span class="x-s">"JavaScript"</span>, <span class="x-s">"MERN"</span>],
+  <span class="x-p">goal</span>: <span class="x-s">"Internship → MCA"</span>,
+  <span class="x-p">hobbies</span>: [<span class="x-s">"Anime"</span>, <span class="x-s">"Cricket"</span>, <span class="x-s">"Coding"</span>]
+};</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="skills">
+          <p class="x-eyebrow x-rv">02 · Skills</p>
+          <h2 class="x-h2 x-rv">My <em>toolkit</em>, honestly.</h2>
+          <div class="x-skills">
+            <div class="x-skillset x-glass x-rv">
+              <h3>Strong</h3>
+              <ul class="x-chips">
+                <li><i>&lt;/&gt;</i>HTML5</li>
+                <li><i>{ }</i>CSS3</li>
+                <li><i>▭▯</i>Responsive Design</li>
+              </ul>
+            </div>
+            <div class="x-skillset x-skillset--learn x-glass x-rv">
+              <h3>Learning now</h3>
+              <ul class="x-chips">
+                <li><i>JS</i>JavaScript</li>
+                <li><i>⎇</i>Git &amp; GitHub</li>
+                <li><i>⚛</i>React</li>
+                <li><i>⬢</i>Node.js</li>
+                <li><i>◒</i>MongoDB</li>
+                <li><i>ex</i>Express</li>
+              </ul>
+            </div>
+            <div class="x-skillset x-skillset--also x-glass x-rv">
+              <h3>Also</h3>
+              <ul class="x-chips">
+                <li><i>C++</i>C++ (college)</li>
+                <li><i>λ</i>Problem solving (LeetCode, HackerRank)</li>
+                <li><i>✦</i>AI tools</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="projects">
+          <p class="x-eyebrow x-rv">03 · Projects</p>
+          <h2 class="x-h2 x-rv">Things I've <em>built</em>.</h2>
+          <div class="x-projects">
+            <article class="x-proj x-glass x-rv">
+              <img src="proj_yummarathi.jpg" alt="A Maharashtrian thali, from the YumMarathi project" />
+              <div class="x-proj__body">
+                <h3>YumMarathi</h3>
+                <p>A recipe website showcasing authentic Maharashtrian cuisine, traditional dishes and recipes from Maharashtra. More CSS features coming soon.</p>
+                <ul class="x-tags"><li>HTML</li><li>CSS</li></ul>
+                <a class="x-btn" href="https://github.com/akashpandi96k-ai/YumMarathi-Devloping" target="_blank" rel="noopener"><svg class="x-ico"><use href="#i-gh" /></svg>GitHub</a>
+              </div>
+            </article>
+            <article class="x-proj x-glass x-rv">
+              <img src="proj_portfolio.jpg" alt="Personal Portfolio v1 project" />
+              <div class="x-proj__body">
+                <h3>Personal Portfolio (v1)</h3>
+                <p>My first portfolio built with pure HTML during my BCA journey.</p>
+                <ul class="x-tags"><li>HTML</li></ul>
+                <a class="x-btn" href="https://github.com/akashpandi96k-ai/html-projects/tree/main/Personal-Portfolio" target="_blank" rel="noopener"><svg class="x-ico"><use href="#i-gh" /></svg>GitHub</a>
+              </div>
+            </article>
+            <article class="x-proj x-glass x-rv">
+              <img src="proj_student.jpg" alt="Student Profile project" />
+              <div class="x-proj__body">
+                <h3>Student Profile</h3>
+                <p>A student profile page project practising HTML structure, tables and forms.</p>
+                <ul class="x-tags"><li>HTML</li></ul>
+                <a class="x-btn" href="https://github.com/akashpandi96k-ai/html-projects/tree/main/Student-profile" target="_blank" rel="noopener"><svg class="x-ico"><use href="#i-gh" /></svg>GitHub</a>
+              </div>
+            </article>
+            <article class="x-proj x-soon x-glass x-rv">
+              <div>
+                <p class="x-big" aria-hidden="true">⚡</p>
+                <h3>Coming soon</h3>
+                <p>Next: JavaScript projects — To-do app, Weather app, Quiz game.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="x-sec" id="journey">
+          <p class="x-eyebrow x-rv">04 · Journey</p>
+          <h2 class="x-h2 x-rv">Levelling up, <em>one quest</em> at a time.</h2>
+          <ol class="x-tl" id="x-tl">
+            <li class="x-glass x-rv"><time>2026 AUG</time><p>Started BCA at Sant Muktainagar Arts &amp; Commerce College; first HTML projects pushed to GitHub.</p></li>
+            <li class="x-glass x-rv"><time>2026 OCT</time><p>Built YumMarathi, a Maharashtrian recipe website.</p></li>
+            <li class="x-glass x-rv"><time>2026 NOV</time><p>Mastering CSS &amp; JavaScript; joined Full Stack Web Development with Gen AI course; started LeetCode &amp; HackerRank.</p></li>
+            <li class="x-glass x-rv is-goal"><time>2027 · GOAL</time><p>First hackathon &amp; web development internship.</p></li>
+            <li class="x-glass x-rv is-goal"><time>FUTURE</time><p>MCA and full-stack developer.</p></li>
+          </ol>
+        </section>
+
+        <section class="x-sec" id="profiles">
+          <p class="x-eyebrow x-rv">05 · Profiles</p>
+          <h2 class="x-h2 x-rv">Where I <em>practise</em>.</h2>
+          <div class="x-profiles">
+            <div class="x-prof x-glass x-rv">
+              <svg class="x-ico"><use href="#i-gh" /></svg>
+              <h3>GitHub</h3><p>akashpandi96k-ai</p>
+              <a class="x-btn" href="https://github.com/akashpandi96k-ai" target="_blank" rel="noopener">Visit</a>
+            </div>
+            <div class="x-prof x-glass x-rv">
+              <svg class="x-ico"><use href="#i-lc" /></svg>
+              <h3>LeetCode</h3><p>akash96k</p>
+              <a class="x-btn" href="https://leetcode.com/u/akash96k/" target="_blank" rel="noopener">Visit</a>
+            </div>
+            <div class="x-prof x-glass x-rv">
+              <svg class="x-ico"><use href="#i-hr" /></svg>
+              <h3>HackerRank</h3><p>akashpandi96k</p>
+              <a class="x-btn" href="https://www.hackerrank.com/profile/akashpandi96k" target="_blank" rel="noopener">Visit</a>
+            </div>
+            <div class="x-prof x-glass x-rv">
+              <svg class="x-ico"><use href="#i-fcc" /></svg>
+              <h3>freeCodeCamp</h3><p>Responsive Web Design — in progress</p>
+              <a class="x-btn" href="https://www.freecodecamp.org/learn" target="_blank" rel="noopener">Visit</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="contact">
+          <p class="x-eyebrow x-rv">06 · Contact</p>
+          <h2 class="x-h2 x-rv">Let's build something <em>together</em></h2>
+          <div class="x-contact">
+            <div class="x-contact__info x-glass x-rv">
+              <p>Have an internship, a project or just want to talk code? Drop a message.</p>
+              <a class="x-line" href="mailto:akashpandi96k@gmail.com" target="_blank" rel="noopener"><svg class="x-ico"><use href="#i-mail" /></svg>akashpandi96k@gmail.com</a>
+              <p class="x-line"><svg class="x-ico"><use href="#i-pin" /></svg>Maharashtra, India</p>
+            </div>
+            <form class="x-form x-glass x-rv" id="x-form" novalidate>
+              <div class="x-field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" /><p class="x-err" aria-live="polite"></p></div>
+              <div class="x-field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" /><p class="x-err" aria-live="polite"></p></div>
+              <div class="x-field"><label for="f-msg">Message</label><textarea id="f-msg" name="message"></textarea><p class="x-err" aria-live="polite"></p></div>
+              <button class="x-btn x-btn--primary" type="submit">Send message</button>
+              <p class="x-ok" id="x-ok" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+      <footer class="x-foot">
+        <ul class="x-social">
+          <li><a href="https://github.com/akashpandi96k-ai" target="_blank" rel="noopener" aria-label="GitHub"><svg class="x-ico"><use href="#i-gh" /></svg></a></li>
+          <li><a href="https://leetcode.com/u/akash96k/" target="_blank" rel="noopener" aria-label="LeetCode"><svg class="x-ico"><use href="#i-lc" /></svg></a></li>
+          <li><a href="https://www.hackerrank.com/profile/akashpandi96k" target="_blank" rel="noopener" aria-label="HackerRank"><svg class="x-ico"><use href="#i-hr" /></svg></a></li>
+          <li><a href="https://www.youtube.com/@DevAkash96k" target="_blank" rel="noopener" aria-label="YouTube"><svg class="x-ico"><use href="#i-yt" /></svg></a></li>
+          <li><a href="mailto:akashpandi96k@gmail.com" target="_blank" rel="noopener" aria-label="Email"><svg class="x-ico"><use href="#i-mail" /></svg></a></li>
+        </ul>
+        <p>© 2026 Akash Pandit · Designed &amp; built with ❤️ and code</p>
+        <a class="x-btn" href="#top">↑ Back to top</a>
+      </footer>
+    </div>
+
+    <a class="x-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" /></svg></a>
+    <a id="x-mailto" href="mailto:akashpandi96k@gmail.com" target="_blank" rel="noopener" hidden>Email</a>
+
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var doc = document;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // loader: gone within a second
+        var loader = doc.querySelector(".x-loader");
+        if (loader) setTimeout(function () { loader.style.display = "none"; }, reduce ? 0 : 1000);
+
+        // nav: hamburger, active section
+        var nav = doc.querySelector(".x-nav"), burger = doc.querySelector(".x-burger");
+        var links = [].slice.call(doc.querySelectorAll(".x-links a"));
+        function closeMenu() { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Open menu"); }
+        burger.addEventListener("click", function () {
+          var open = !nav.classList.contains("is-open");
+          nav.classList.toggle("is-open", open);
+          burger.setAttribute("aria-expanded", String(open));
+          burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        links.forEach(function (a) { a.addEventListener("click", closeMenu); });
+        doc.addEventListener("click", function (e) { if (!nav.contains(e.target)) closeMenu(); });
+        doc.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+
+        var targets = links.map(function (a) { return doc.getElementById(a.getAttribute("href").slice(1)); });
+        var topBtn = doc.querySelector(".x-top"), tl = doc.getElementById("x-tl");
+        var ticking = false;
+        function onScroll() {
+          ticking = false;
+          var line = window.innerHeight * 0.35, cur = 0;
+          targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) cur = i; });
+          if (window.innerHeight + window.scrollY >= doc.documentElement.scrollHeight - 4) cur = targets.length - 1;
+          links.forEach(function (a, i) { a.classList.toggle("is-active", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+          topBtn.classList.toggle("is-on", window.scrollY > 500);
+          if (tl) {
+            var r = tl.getBoundingClientRect();
+            var h = Math.max(0, Math.min(r.height, window.innerHeight * 0.7 - r.top));
+            tl.style.setProperty("--fill", (reduce ? r.height : h) + "px");
+          }
+        }
+        window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+        window.addEventListener("resize", onScroll);
+        onScroll();
+
+        // smooth anchors (works inside sandboxed frames)
+        [].slice.call(doc.querySelectorAll('a[href^="#"]')).forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            var id = a.getAttribute("href").slice(1), el = id && doc.getElementById(id);
+            if (!el) return;
+            e.preventDefault();
+            var y = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - 76;
+            window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+          });
+        });
+
+        // typing roles
+        var roles = ["Web Developer", "BCA Student", "Frontend Learner", "Future MCA"];
+        var typed = doc.getElementById("x-typed");
+        if (typed && !reduce) {
+          var ri = 0, ci = roles[0].length, del = true;
+          (function tick() {
+            var word = roles[ri];
+            ci += del ? -1 : 1;
+            typed.textContent = word.slice(0, ci);
+            var wait = del ? 45 : 90;
+            if (!del && ci === word.length) { del = true; wait = 1600; }
+            else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; wait = 300; }
+            setTimeout(tick, wait);
+          })();
+        }
+
+        // counters
+        function count(el) {
+          var to = +el.getAttribute("data-count"), suf = el.getAttribute("data-suf") || "";
+          if (reduce) { el.textContent = to + suf; return; }
+          var t0 = performance.now(), dur = 1400;
+          (function step(now) {
+            var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(to * e) + suf;
+            if (p < 1) requestAnimationFrame(step);
+          })(t0);
+        }
+
+        // reveal
+        var rv = [].slice.call(doc.querySelectorAll(".x-rv"));
+        if ("IntersectionObserver" in window && !reduce) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (!en.isIntersecting) return;
+              en.target.classList.add("is-in");
+              var c = en.target.querySelector("[data-count]");
+              if (c) count(c);
+              io.unobserve(en.target);
+            });
+          }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+          rv.forEach(function (el, i) {
+            var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
+            el.style.transitionDelay = Math.min(sib, 4) * 80 + "ms";
+            io.observe(el);
+          });
+        } else {
+          rv.forEach(function (el) { el.classList.add("is-in"); });
+        }
+
+        // project card tilt + glow
+        if (!reduce && window.matchMedia("(hover: hover)").matches) {
+          [].slice.call(doc.querySelectorAll(".x-proj:not(.x-soon)")).forEach(function (card) {
+            card.addEventListener("pointermove", function (e) {
+              var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+              card.style.setProperty("--mx", x * 100 + "%");
+              card.style.setProperty("--my", y * 100 + "%");
+              card.style.transitionDelay = "0ms";
+              card.style.transform = "perspective(900px) rotateX(" + (0.5 - y) * 8 + "deg) rotateY(" + (x - 0.5) * 8 + "deg) translateY(-4px)";
+            });
+            card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+          });
+        }
+
+        // particle constellation
+        var cv = doc.getElementById("x-particles");
+        if (cv && cv.getContext) {
+          var ctx = cv.getContext("2d"), pts = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), running = true;
+          function size() {
+            var r = cv.getBoundingClientRect();
+            W = r.width; H = r.height;
+            cv.width = W * dpr; cv.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            var n = Math.round(Math.min(80, Math.max(28, (W * H) / 14000)));
+            pts = [];
+            for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.6 + 0.6, c: Math.random() < 0.5 ? "139,92,246" : "34,211,238" });
+          }
+          function draw() {
+            ctx.clearRect(0, 0, W, H);
+            var max = 120;
+            for (var i = 0; i < pts.length; i++) {
+              var p = pts[i];
+              if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+              for (var j = i + 1; j < pts.length; j++) {
+                var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
+                if (d < max * max) {
+                  ctx.strokeStyle = "rgba(" + p.c + "," + (1 - Math.sqrt(d) / max) * 0.35 + ")";
+                  ctx.lineWidth = 1;
+                  ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+                }
+              }
+              ctx.fillStyle = "rgba(" + p.c + ",0.9)";
+              ctx.shadowColor = "rgba(" + p.c + ",1)"; ctx.shadowBlur = 8;
+              ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+              ctx.shadowBlur = 0;
+            }
+            if (!reduce && running) requestAnimationFrame(draw);
+          }
+          size(); draw();
+          window.addEventListener("resize", function () { size(); if (reduce) draw(); });
+          if ("IntersectionObserver" in window && !reduce) {
+            new IntersectionObserver(function (en) {
+              var vis = en[0].isIntersecting;
+              if (vis && !running) { running = true; requestAnimationFrame(draw); } else if (!vis) running = false;
+            }).observe(cv);
+          }
+        }
+
+        // contact form → mailto
+        var form = doc.getElementById("x-form");
+        if (form) {
+          var ok = doc.getElementById("x-ok");
+          function setErr(input, msg) {
+            var f = input.closest(".x-field");
+            f.classList.toggle("is-bad", !!msg);
+            f.querySelector(".x-err").textContent = msg || "";
+            input.setAttribute("aria-invalid", msg ? "true" : "false");
+            return !msg;
+          }
+          function check(input) {
+            var v = input.value.trim();
+            if (input.name === "name") return setErr(input, v ? (v.length < 2 ? "That name looks a little short." : "") : "Please tell me your name.");
+            if (input.name === "email") return setErr(input, !v ? "I'll need your email to reply." : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "That email doesn't look quite right."));
+            return setErr(input, !v ? "Write a short message first." : (v.length < 10 ? "Could you add a few more words?" : ""));
+          }
+          [].slice.call(form.querySelectorAll("input, textarea")).forEach(function (el) {
+            el.addEventListener("blur", function () { if (el.value) check(el); });
+            el.addEventListener("input", function () { if (el.closest(".x-field").classList.contains("is-bad")) check(el); });
+          });
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var fName = doc.getElementById("f-name"), fEmail = doc.getElementById("f-email"), fMsg = doc.getElementById("f-msg");
+            var els = [fName, fEmail, fMsg], good = true, first = null;
+            els.forEach(function (el) { if (!check(el)) { good = false; if (!first) first = el; } });
+            if (!good) { first.focus(); ok.textContent = ""; return; }
+            var name = fName.value.trim();
+            var body = fMsg.value.trim() + "\n\n— " + name + " (" + fEmail.value.trim() + ")";
+            var href = "mailto:akashpandi96k@gmail.com?subject=" + encodeURIComponent("Portfolio enquiry from " + name) + "&body=" + encodeURIComponent(body);
+            var a = doc.getElementById("x-mailto");
+            a.setAttribute("href", href);
+            try { a.click(); } catch (err) { /* blocked: the note below gives the address */ }
+            ok.textContent = "Opening your mail app… If nothing opens, email akashpandi96k@gmail.com directly.";
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
